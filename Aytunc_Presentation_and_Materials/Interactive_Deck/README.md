@@ -52,6 +52,10 @@ Theory slides are marked ★; new in the November 2026 rework marked (new).
 | 23 | Grid step 2 of 2, the control structure block by block: PLL and abc→dq on the measurements, current PIs (i_d,ref, i_q,ref → v_d,ref, v_q,ref), outer voltage PI makes i_d,ref, dq→abc gives the modulation references, plus the midpoint PI; three cards explain grid-following, the PLL, and abc→dq and why (block diagram) | 3 |
 | 24 | Thank you, questions | |
 | 25 | References | |
+| 26 | Appendix (added after the talk, K. Demirkoparan): PD and POD on the three-level hexagon: 27 states, 19 arrows, one carrier period as a walk over states (slide 10's hexagon, 3-level) | 2 |
+| 27 | Appendix: which arrows one carrier period uses: PD = the nearest three (the triangle around v*), POD = four arrows from the centre to the edge; dwell-time table (simulation) | 3 |
+| 28 | Appendix: PD and POD side by side, animated through one carrier period: hexagon, leg positions, carriers, pole voltages, v<sub>ab</sub>; presets θ = 10°, slide 13 case, m = 0.4 (simulation) | 3 |
+| 29 | Appendix: PD vs POD summary table; PD = two-level SVPWM inside a small triangle; the ONN/POO split is what the midpoint offset moves | 2 |
 
 ## Simulation models: what to say if asked
 
@@ -74,4 +78,4 @@ To be written once the slides are final (see `../quiz/README.md`).
 
 - **Slides:** each slide is a `<section class="slide">` in `index.html`. Speaker notes are in its `<aside class="notes">`, and the time slot is in `data-min`.
 - **Build steps:** elements with `data-step="k"` appear on the k-th click.
-- **Code:** `js/sim-basics.js` (SPWM basics; it also holds two sims from Sefer’s deck that are unused here), `js/sim-mod.js` (carrier lab, min-max, space vectors), `js/sim-ctl.js` (neutral-point balancing; also a detailed dq sim, unused), `js/sim-mmc.js` (a detailed L/LCL sim and an MMC sorting sim, both unused), `js/sim-om.js` (overmodulation, states, PD/POD, midpoint ripple, flying capacitor, grid filter), `js/sim-grid.js` (grid basics; also PI-by-hand, turning-frame and DC-bucket sims, unused), `js/sim-leg.js` (leg explorer for the flying-capacitor slide), shared plotting and FFT code in `js/kit.js`, navigation in `js/deck.js`.
+- **Code:** `js/sim-basics.js` (SPWM basics; it also holds two sims from Sefer’s deck that are unused here), `js/sim-mod.js` (carrier lab, min-max, space vectors), `js/sim-ctl.js` (neutral-point balancing; also a detailed dq sim, unused), `js/sim-mmc.js` (a detailed L/LCL sim and an MMC sorting sim, both unused), `js/sim-om.js` (overmodulation, states, PD/POD, midpoint ripple, flying capacitor, grid filter), `js/sim-grid.js` (grid basics; also PI-by-hand, turning-frame and DC-bucket sims, unused), `js/sim-leg.js` (leg explorer for the flying-capacitor slide), `js/sim-pdpodsv.js` (appendix: PD/POD on the hexagon and the animated carrier period), shared plotting and FFT code in `js/kit.js`, navigation in `js/deck.js`.

@@ -635,6 +635,103 @@
   <aside class="notes"><p>Simulation models in this deck are simplified teaching models (ideal switches, average models, illustrative device data); state that if asked.</p></aside>
 </section>
 
+<!-- =========================================================== APPENDIX: PD AND POD ON THE SPACE-VECTOR HEXAGON (K. Demirkoparan) -->
+
+<section class="slide" data-part="2" data-section="appendix" data-min="2" data-title="Appendix: PD and POD on the hexagon">
+  <div class="sh"><div><div class="kicker"><b>Appendix</b> · a question after the talk · K. Demirkoparan</div><h2>What do PD and POD look like on the space-vector hexagon?</h2></div></div>
+  <div class="body" style="grid-template-columns: 560px 1fr; gap:22px">
+    <div class="stack" style="gap:10px">
+      <div><h3 style="font-size:21px;margin:0">① Slide 13 answered it in time</h3><p class="small" style="font-size:19px">POD: two legs switch together, <span class="m">v</span><sub>ab</sub> jumps 800 V. PD: one leg at a time, 400 V steps. What does that look like as <b>states</b>?</p></div>
+      <div data-step="1"><h3 style="font-size:21px;margin:0">② The three-level hexagon</h3><p class="small" style="font-size:19px">3 × 3 × 3 = 27 states, but only 19 different arrows:</p>
+        <ul class="small" style="font-size:18px;gap:2px"><li><b>zero</b>: OOO = PPP = NNN</li><li><b>6 small</b>, each made by two states: POO = ONN</li><li><b>6 medium</b>: PON, …</li><li><b>6 large</b>: PNN, …</li></ul>
+        <p class="small muted" style="font-size:17px">24 small triangles. The redundant pairs are the free choice of slide 16.</p></div>
+      <div data-step="2"><h3 style="font-size:21px;margin:0">③ One carrier period is a walk over states</h3><p class="small" style="font-size:19px">Each leg moves only between its two neighbouring levels (P ↔ O if <span class="m">r</span> &gt; 0, O ↔ N if <span class="m">r</span> &lt; 0), one leg at a time.</p></div>
+      <div data-step="3"><h3 style="font-size:21px;margin:0">④ Which states, in which order?</h3><p class="small" style="font-size:19px">That is exactly what the lower carrier decides. Next slides.</p></div>
+    </div>
+    <div data-sim="svm" data-config='{"n":3,"m":0.8,"ang":10}'></div>
+  </div>
+  <aside class="notes">
+    <p><b>2 min.</b> Added after the talk, to answer the question: what is the difference between PD and POD in the space-vector picture? The hexagon on the right is slide 10 with <b>Levels → 3-level</b>.</p>
+    <ul>
+      <li><b>①</b> Recall slide 13: same carriers for all phases; with POD a and b switch at the same instant at θ = 60°.</li>
+      <li><b>②</b> Count: 27 states, 19 arrows. Small arrows have two states each (one with an O and two Ps, one with an O and two Ns). Drag v* around to show the triangles.</li>
+      <li><b>③</b> Inside one carrier period the references are flat (slide 5), so each leg toggles once up and once down between two neighbouring levels. The period is a sequence of states.</li>
+      <li><b>④</b> PD and POD give the same average (the same v*), but a different walk. Next slide shows which arrows each one uses.</li>
+      <li>Convention in this appendix: v* = m e<sup>jθ</sup>, r<sub>a</sub> = m cos θ (θ = 0 points at PNN, as on slide 10). Slide 13’s θ = 60° (sine) is θ = 330° here.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-part="2" data-section="appendix" data-min="3" data-title="Appendix: which vectors one period uses">
+  <div class="sh"><div><div class="kicker"><b>Appendix</b> · PD vs POD on the hexagon · read: McGrath, Holmes &amp; Lipo, IEEE TPEL 2003</div><h2>Which arrows does one carrier period use?</h2></div></div>
+  <div class="body" style="grid-template-columns: 420px 1fr; gap:22px">
+    <div class="stack" style="gap:10px">
+      <div><h3 style="font-size:21px;margin:0">① PD: the triangle around v*</h3><p class="small" style="font-size:19px">The period starts at ONN and turns at POO: the two states of <b>one small arrow</b>. In between, the two other corners of the triangle that holds <b>v</b>*: the <b>nearest three vectors</b>.</p></div>
+      <div data-step="1"><h3 style="font-size:21px;margin:0">② That is slide 11, one level up</h3><p class="small" style="font-size:19px">NNN → PNN → PPN → PPP becomes ONN → PNN → PON → POO. The redundant small arrow plays the zero state. PD = two-level SVPWM inside a small triangle.</p></div>
+      <div data-step="2"><h3 style="font-size:21px;margin:0">③ POD: from the centre to the edge</h3><p class="small" style="font-size:19px">Lower carrier mirrored: when a positive leg goes up, a negative leg goes down. The period starts at <b>OOO</b> (zero) and turns at <b>PNN</b> (large): four arrows, not the nearest three.</p></div>
+      <div data-step="3"><h3 style="font-size:21px;margin:0">④ Same average, bigger error</h3><p class="small" style="font-size:19px">Both average to <b>v</b>*, but POD’s arrows are farther from it: more ripple. At <span class="m">m</span> = 0.4 POD still goes out to the large arrow PNN.</p></div>
+    </div>
+    <div data-sim="pdpodsv" data-config='{"mode":"PD","m":0.8,"th":10,"w":560,"steps":{"0":{"mode":"PD","m":0.8,"th":10},"2":{"mode":"POD"},"3":{"m":0.4}}}'></div>
+  </div>
+  <aside class="notes">
+    <p><b>3 min.</b> m = 0.8, θ = 10°. The shaded area is spanned by the arrows used in one period; the dashed path is the order of the first half (the second half walks back). Click 2 switches to POD, click 3 sets m = 0.4.</p>
+    <ul>
+      <li><b>①</b> Read the table: ONN 21.2 %, PNN 6.2 %, PON 24.0 %, POO 48.6 %. ONN and POO are the same arrow. Three arrows, the corners of the triangle around v*. Press <b>Rotate v*</b>: the shaded triangle follows v* from triangle to triangle.</li>
+      <li><b>②</b> Why: with PD all carriers move together, so all legs step <i>up</i> while the carrier falls, in the order of where each reference sits inside its own band. Same mechanism as slide 11, with ONN/POO in place of NNN/PPP.</li>
+      <li><b>③</b> Click: POD. OOO 21.2 %, POO 27.4 %, PON 24.0 %, PNN 27.4 %. Leg a goes O → P while legs b and c go O → N: opposite directions, so the walk starts at the centre and ends at a corner of the hexagon.</li>
+      <li><b>④</b> Click: m = 0.4. PD stays in the centre triangle (ONN, OON, OOO, POO). POD still visits PNN, the large arrow, although v* is small. The volt-seconds are right in both; the instantaneous error (applied arrow − v*) is what makes ripple.</li>
+      <li>Readouts: “distinct vectors” is 3 for PD, 4 for POD in general; “v<sub>ab</sub> inside one period” is two neighbouring levels for PD, three levels for POD.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-part="2" data-section="appendix" data-min="3.5" data-steps="2" data-title="Appendix: one period, step by step">
+  <div class="sh"><div><div class="kicker"><b>Appendix</b> · PD and POD side by side, same references, same instant</div><h2>Walking through one carrier period</h2></div></div>
+  <div class="body" style="grid-template-columns: 1fr; grid-template-rows: 1fr auto; gap:6px">
+    <div data-sim="pdpodseq" data-config='{"m":0.8,"th":10,"steps":{"0":{"m":0.8,"th":10},"1":{"m":0.4,"th":10},"2":{"m":0.8,"th":330}}}'></div>
+    <div class="callout" style="font-size:18px;padding:7px 16px;line-height:1.35"><b>The rule, for every leg in every period:</b> <span class="m">r</span> &gt; 0 → the leg toggles <b>P ↔ O</b> (P while <span class="m">r</span> is above the upper carrier, 0 … +1) · <span class="m">r</span> &lt; 0 → it toggles <b>O ↔ N</b> (N while <span class="m">r</span> is below the lower carrier, −1 … 0). <b>PD</b>: lower carrier = upper − 1 · <b>POD</b>: lower carrier = −upper.</div>
+  </div>
+  <aside class="notes">
+    <p><b>3 min.</b> Left PD, right POD. Each side: the hexagon with the arrow applied right now, the three legs (which point of the DC link each output touches), and the time plots with a cursor. Use <b>Next switching ⏭</b> to go event by event, or <b>P</b> to play.</p>
+    <ul>
+      <li><b>The rule</b> (box at the bottom, and the line under each leg name): the sign of r picks the two levels the leg may use this period; the greyed box is the level it never touches. The carriers only decide <i>when</i> it toggles.</li>
+      <li><b>θ = 10°</b> (start). Step through. PD: ONN → PNN → PON → POO → back. Point at the leg boxes: at each step <i>one</i> leg moves <i>one</i> level. v<sub>ab</sub> stays between 400 and 800 V.</li>
+      <li>POD: OOO → POO → PON → PNN → back. Also one leg at a time here, but v<sub>ab</sub> goes 0 → 400 → 800 V: three levels in one period. Point at the carriers: the dashed lower carrier is the mirror image, so b and c go down while a goes up.</li>
+      <li><b>Click 1: m = 0.4</b> (θ = 10°). v* is now inside the centre triangle. PD: ONN → OON → OOO → POO, only the centre triangle, v<sub>ab</sub> 0 … 400 V. POD: OOO → POO → PON → PNN, it still goes out to the <i>large</i> arrow PNN (|v| = 1.33 for |v*| = 0.40, red line under the legs) and v<sub>ab</sub> still swings 0 … 800 V. Same average, but the ripple does not shrink with m: POD wastes the extra levels at low modulation index.</li>
+      <li><b>Click 2: slide 13 case</b> (θ = 330°: r<sub>a</sub> = −r<sub>b</sub>, r<sub>c</sub> = 0). POD: a and b cross their carriers at the same instant, OOO → PNO directly, v<sub>ab</sub> jumps 0 ↔ 800 V. PD: a and b switch half a period apart, v<sub>ab</sub> steps 400 ↔ 800 V. This is the 800 V jump of slide 13, now seen as a jump from the centre of the hexagon to its edge.</li>
+      <li>Colours: r<sub>a</sub> red, r<sub>b</sub> green, r<sub>c</sub> orange everywhere. In the carrier plot the lines sit at their values (names at the right end); the lanes below are always a, b, c from the top.</li>
+      <li>If asked about losses: each leg switches twice per period in both (once up, once down), so the switching count is the same. The difference is only which arrows are used.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-part="2" data-section="appendix" data-min="2" data-title="Appendix: PD vs POD, summary">
+  <div class="sh"><div><div class="kicker"><b>Appendix</b> · summary · read: McGrath, Holmes &amp; Lipo, IEEE TPEL 2003; Holmes &amp; Lipo</div><h2>PD vs POD in one table</h2></div></div>
+  <div class="body" style="grid-template-columns: 1fr; gap:18px; align-content:start">
+    <table class="tb" style="font-size:20px">
+      <tr><th style="font-size:18px"></th><th style="font-size:18px">PD (lower carrier shifted)</th><th style="font-size:18px">POD (lower carrier mirrored)</th></tr>
+      <tr><td><b>States in one period</b></td><td style="font-family:var(--mono)">ONN → PNN → PON → POO</td><td style="font-family:var(--mono)">OOO → POO → PON → PNN</td></tr>
+      <tr><td><b>Arrows used</b></td><td>the nearest three: the triangle around v*</td><td>four, from the centre (zero) to a corner (large)</td></tr>
+      <tr><td><b>Ends of the period</b></td><td>a redundant pair (ONN / POO)</td><td>OOO and PNN: no pair</td></tr>
+      <tr><td><b>v<sub>ab</sub> in one period</b></td><td>two neighbouring levels, 400 V steps</td><td>three levels, 0 … 800 V (one 800 V jump when r<sub>a</sub> = −r<sub>b</sub>)</td></tr>
+      <tr><td><b>Switchings per leg</b></td><td>2 per period</td><td>2 per period (same losses)</td></tr>
+      <tr class="hl"><td><b>Line-voltage THD</b></td><td>lower (5 levels: 18.1 %)</td><td>higher (5 levels: 29.8 %)</td></tr>
+    </table>
+    <div class="stack" style="gap:10px">
+      <div data-step="1"><h3 style="font-size:21px;margin:0">Why PD is two-level SVPWM, one level up</h3><p class="small" style="font-size:19px">All carriers move together, so all legs step the same way: the walk stays inside one small triangle, just as slide 11 stays inside one sector of the two-level hexagon.</p></div>
+      <div data-step="2"><h3 style="font-size:21px;margin:0">The link to balancing</h3><p class="small" style="font-size:19px">The time split between ONN and POO at the ends of the period is exactly what the offset <span class="m">r</span><sub>0</sub> moves (slides 16–20): it changes the midpoint current, not the line voltages. Split it equally and PD gives the same pulses as optimal three-level SVPWM.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><b>2 min.</b> Read the table row by row; the two cards come in on clicks.</p>
+    <ul>
+      <li>THD numbers are from slide 14 (five levels, line voltage, m = 0.9).</li>
+      <li><b>Click 1</b>: the same rule as slide 11: the offset never changes the active arrows, it only moves time between the two ends of the walk.</li>
+      <li><b>Click 2</b>: in PD those ends are ONN and POO, the pair of slide 16. Giving POO more time than ONN pushes the midpoint one way, less time the other way: that is the knob the midpoint PI turns. With an equal split PD equals the optimised SVPWM sequence (McGrath, Holmes &amp; Lipo 2003, on the References slide). POD has no redundant pair at its ends, so this neat picture does not exist there.</li>
+    </ul>
+  </aside>
+</section>
+
 </div>
 
 <div id="notes"></div>
@@ -651,6 +748,7 @@
 <script src="js/sim-mmc.js"></script>
 <script src="js/sim-om.js"></script>
 <script src="js/sim-grid.js"></script>
+<script src="js/sim-pdpodsv.js"></script>
 <script src="js/deck.js"></script>
 </body>
 </html>
